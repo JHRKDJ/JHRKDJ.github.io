@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemSphere - The Global Gem Marketplace</title>
+    <style>
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1e40af;
+            --secondary-green: #0B6623;
+            --gold: #D4AF37;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #f1f5f9;
+            --border: #e2e8f0;
+            --red: #dc2626;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-success {
+            background: var(--secondary-green);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #084d1a;
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        /* ==================== HEADER COMPONENTS ==================== */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .currency-toggle {
+            display: flex;
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 4px;
+        }
+
+        .currency-toggle button {
+            padding: 6px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .currency-toggle button.active {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* Professional Header */
+        .professional-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .prof-nav {
+            display: flex;
+            gap: 30px;
+            padding: 16px 0;
+        }
+
+        .prof-nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .prof-nav a:hover,
+        .prof-nav a.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .quick-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--gray);
+        }
+
+        .notification-bell .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--red);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 10px;
+        }
+
+        /* ==================== CERTIFICATION BADGE ==================== */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--secondary-green);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .verified-badge::before {
+            content: "🛡️";
+            font-size: 14px;
+        }
+
+        /* ==================== GEM CARDS ==================== */
+        .gem-card-consumer {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+        }
+
+        .gem-card-consumer:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .gem-card-image {
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .gem-card-content {
+            padding: 16px;
+        }
+
+        .gem-type {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .gem-carat {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .gem-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .gem-seller {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        /* Professional Gem Card */
+        .gem-card-professional {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .gem-card-professional:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .gem-card-prof-image {
+            width: 120px;
+            height: 120px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .gem-card-prof-details {
+            flex: 1;
+        }
+
+        /* ==================== FILTER PANEL ==================== */
+        .filter-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+
+        .filter-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: var(--dark);
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .filter-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .filter-checkbox label {
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* ==================== LAYOUT UTILITIES ==================== */
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gap-20 {
+            gap: 20px;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="300" cy="200" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="500" cy="150" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="700" cy="300" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="900" cy="250" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="1100" cy="400" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .hero-search {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-search input {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .hero-cta .btn {
+            padding: 16px 32px;
+            font-size: 18px;
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: var(--dark);
+        }
+
+        .how-card {
+            background: var(--light-gray);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .how-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--primary-blue);
+        }
+
+        .how-card ul {
+            list-style: none;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .how-card li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .how-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-green);
+            font-weight: bold;
+        }
+
+        /* ==================== FEATURED GEMS ==================== */
+        .featured-gems {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        /* ==================== TRUST INDICATORS ==================== */
+        .trust-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .trust-badge {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .trust-badge-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+        }
+
+        .trust-badge h3 {
+            font-size: 20px;
+            color: var(--dark);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer h4 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer li {
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .professional-strip {
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px 0;
+        }
+
+        .professional-strip-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .professional-strip .btn {
+            background: white;
+            color: var(--primary-blue);
+            margin-left: 12px;
+        }
+
+        /* ==================== PROFESSIONAL LOGIN ==================== */
+        .professional-login {
+            padding: 80px 0;
+            background: var(--light-gray);
+            min-height: calc(100vh - 80px);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .login-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .login-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.15s;
+        }
+
+        .login-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .login-card-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .login-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .login-card p {
+            color: var(--gray);
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .login-card .btn {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .login-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* ==================== REGISTRATION ==================== */
+        .registration {
+            padding: 40px 0;
+            background: var(--light-gray);
+            min-height: calc(100vh - 80px);
+        }
+
+        .wizard {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .wizard-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .wizard-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .wizard-step::after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .wizard-step:last-child::after {
+            display: none;
+        }
+
+        .wizard-step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--border);
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wizard-step.active .wizard-step-number {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .wizard-step.completed .wizard-step-number {
+            background: var(--secondary-green);
+            color: white;
+        }
+
+        .wizard-step-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .wizard-step.active .wizard-step-label {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .wizard-content {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .wizard-content h2 {
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .wizard-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ==================== DASHBOARD ==================== */
+        .dashboard {
+            padding: 40px 0;
+            background: var(--light-gray);
+            min-height: calc(100vh - 80px);
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 24px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box h3 {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-box a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .welcome-banner h2 {
+            margin-bottom: 8px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        .activity-table {
+            width: 100%;
+            background: white;
+        }
+
+        .activity-table th {
+            text-align: left;
+            padding: 12px;
+            background: var(--light-gray);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .activity-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .quick-actions-box {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .quick-actions-box h3 {
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .quick-actions-box .btn {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .message-list {
+            list-style: none;
+        }
+
+        .message-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .message-item:last-child {
+            border-bottom: none;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .message-preview {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* ==================== MARKETPLACE ==================== */
+        .marketplace {
+            padding: 40px 0;
+            background: var(--light-gray);
+            min-height: calc(100vh - 80px);
+        }
+
+        .marketplace-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 24px;
+        }
+
+        .marketplace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .sort-controls select {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .results-count {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ==================== GEM DETAIL ==================== */
+        .gem-detail {
+            padding: 40px 0;
+            background: var(--light-gray);
+        }
+
+        .gem-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+
+        .image-gallery {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 600px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-blue);
+        }
+
+        .details-accordion {
+            background: white;
+            border-radius: 8px;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            padding: 20px 24px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-content {
+            padding: 0 24px 20px;
+            display: none;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .sidebar-box {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-box h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .price-display {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .price-per-carat {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-box .btn {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .seller-info {
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .seller-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .seller-stat {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .trust-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            font-size: 14px;
+            color: var(--secondary-green);
+        }
+
+        /* ==================== TABS ==================== */
+        .tabs {
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 30px;
+        }
+
+        .tab-button {
+            padding: 12px 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-button.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* ==================== TOAST NOTIFICATIONS ==================== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1001;
+        }
+
+        .toast.active {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--secondary-green);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--red);
+        }
+
+        /* ==================== LISTING CREATION ==================== */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 20px;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-blue);
+            background: var(--light-gray);
+        }
+
+        .upload-zone-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--gray);
+        }
+
+        /* ==================== TABLE ==================== */
+        .data-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .data-table th {
+            background: var(--light-gray);
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-actions button {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .table-actions button:hover {
+            background: var(--light-gray);
+        }
+
+        /* ==================== MESSAGES ==================== */
+        .messages-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 24px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 600px;
+        }
+
+        .conversation-list {
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .conversation-item:hover {
+            background: var(--light-gray);
+        }
+
+        .conversation-item.active {
+            background: var(--light-gray);
+        }
+
+        .message-thread {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-thread-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .message-thread-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message-bubble {
+            background: var(--light-gray);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            max-width: 70%;
+        }
+
+        .message-bubble.sent {
+            background: var(--primary-blue);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message-input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .message-input-area textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            resize: none;
+            margin-bottom: 12px;
+        }
+
+        .transaction-context {
+            padding: 20px;
+            border-left: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== PAGE 1: LANDING PAGE ==================== -->
+    <div id="landing" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>GemSphere: The Global Gem Marketplace</h1>
+                <p>Connect directly with miners, cutters, and verified traders</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="Search gems by type, carat, or location...">
+                </div>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="navigateTo('consumer-marketplace')">Browse Gems as Buyer</button>
+                    <button class="btn btn-success" onclick="navigateTo('professional-login')">Join as Professional</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How GemSphere Works</h2>
+                <div class="grid grid-3">
+                    <div class="how-card">
+                        <h3>FOR MINERS</h3>
+                        <p style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">Sell Rough Gems Quickly</p>
+                        <ul>
+                            <li>List in minutes</li>
+                            <li>Reach global buyers</li>
+                            <li>Get fair prices</li>
+                            <li>Fast transactions</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('miner-register')">Join as Miner</button>
+                    </div>
+                    <div class="how-card">
+                        <h3>FOR CUTTERS</h3>
+                        <p style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">Source & Sell Finished Gems</p>
+                        <ul>
+                            <li>Find quality rough gems</li>
+                            <li>Showcase your work</li>
+                            <li>Connect with buyers</li>
+                            <li>Build reputation</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('cutter-register')">Join as Cutter</button>
+                    </div>
+                    <div class="how-card">
+                        <h3>FOR BUYERS</h3>
+                        <p style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">Buy Certified Gems</p>
+                        <ul>
+                            <li>Verified sellers</li>
+                            <li>Detailed certificates</li>
+                            <li>Secure transactions</li>
+                            <li>Global selection</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="navigateTo('consumer-marketplace')">Start Browsing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Gems Section -->
+        <div class="featured-gems">
+            <div class="container">
+                <h2 class="section-title">Featured Certified Gems</h2>
+                <div class="grid grid-4">
+                    <div class="gem-card-consumer" onclick="navigateTo('gem-detail-consumer')">
+                        <div class="gem-card-image">
+                            <div style="position: absolute; top: 12px; right: 12px;">
+                                <span class="verified-badge">VERIFIED</span>
+                            </div>
+                            <span>Gem Image</span>
+                        </div>
+                        <div class="gem-card-content">
+                            <div class="gem-type">Blue Sapphire</div>
+                            <div class="gem-carat">2.5 carats</div>
+                            <div class="gem-price">LKR 125,000</div>
+                            <div class="gem-seller">
+                                <span>Gems Lanka</span>
+                                <span class="verified-badge" style="font-size: 10px; padding: 2px 6px;">VERIFIED</span>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="gem-card-consumer">
+                        <div class="gem-card-image">Ruby Image</div>
+                        <div class="gem-card-content">
+                            <div class="gem-type">Pigeon Blood Ruby</div>
+                            <div class="gem-carat">1.8 carats</div>
+                            <div class="gem-price">LKR 280,000</div>
+                            <div class="gem-seller">Colombo Gems</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="gem-card-consumer">
+                        <div class="gem-card-image">Emerald Image</div>
+                        <div class="gem-card-content">
+                            <div class="gem-type">Colombian Emerald</div>
+                            <div class="gem-carat">3.2 carats</div>
+                            <div class="gem-price">LKR 450,000</div>
+                            <div class="gem-seller">
+                                <span>Premium Stones</span>
+                                <span class="verified-badge" style="font-size: 10px; padding: 2px 6px;">VERIFIED</span>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="gem-card-consumer">
+                        <div class="gem-card-image">Diamond Image</div>
+                        <div class="gem-card-content">
+                            <div class="gem-type">Round Brilliant Diamond</div>
+                            <div class="gem-carat">1.0 carat</div>
+                            <div class="gem-price">LKR 520,000</div>
+                            <div class="gem-seller">Diamond World</div>
+                            <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="navigateTo('consumer-marketplace')">View All Featured Gems</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Indicators Section -->
+        <div class="trust-section">
+            <div class="container">
+                <h2 class="section-title">Why Trust GemSphere</h2>
+                <div class="grid grid-3">
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">🛡️</div>
+                        <h3>Verified Sellers</h3>
+                        <p>All professional sellers are verified with business documents</p>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">📄</div>
+                        <h3>Certificate Guarantee</h3>
+                        <p>Every gem comes with authentic certification</p>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-badge-icon">🔒</div>
+                        <h3>Secure Transactions</h3>
+                        <p>Protected payments and buyer protection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Access Strip -->
+        <div class="professional-strip">
+            <div class="container">
+                <div class="professional-strip-content">
+                    <span style="font-size: 18px;">Are you a miner, cutter, or trader?</span>
+                    <div>
+                        <button class="btn" onclick="navigateTo('professional-login')">Miner Login</button>
+                        <button class="btn" onclick="navigateTo('professional-login')">Cutter Login</button>
+                        <button class="btn" onclick="navigateTo('professional-login')">Trader Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div>
+                        <h4>ABOUT</h4>
+                        <ul>
+                            <li><a href="#" onclick="navigateTo('landing')">Home</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>BUYERS</h4>
+                        <ul>
+                            <li><a href="#">How to Buy</a></li>
+                            <li><a href="#">Gem Guide</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>SELLERS</h4>
+                        <ul>
+                            <li><a href="#">How to Sell</a></li>
+                            <li><a href="#">Verification</a></li>
+                            <li><a href="#">Seller FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    © 2024 GemSphere. All rights reserved. | Terms of Service | Privacy Policy
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 2: PROFESSIONAL LOGIN ==================== -->
+    <div id="professional-login" class="page">
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo" onclick="navigateTo('landing')">
+                    <div class="logo-icon">💎</div>
+                    <span>GemSphere</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="professional-login">
+            <div class="container">
+                <div class="login-header">
+                    <h1>Professional Login</h1>
+                    <p>Please select your profession</p>
+                </div>
+
+                <div class="login-cards">
+                    <div class="login-card">
+                        <div class="login-card-icon">⛏️</div>
+                        <h3>Miner or Rough Gem Supplier</h3>
+                        <p>Sell rough gems directly to cutters and traders</p>
+                        <button class="btn btn-primary" onclick="showToast('Login functionality - demo only', 'success')">Login</button>
+                        <a href="#" onclick="navigateTo('miner-register')">Register as Miner</a>
+                    </div>
+
+                    <div class="login-card">
+                        <div class="login-card-icon">💎</div>
+                        <h3>Cutter, Polisher or Finished Gem Seller</h3>
+                        <p>Buy rough gems and sell finished pieces</p>
+                        <button class="btn btn-primary" onclick="showToast('Login functionality - demo only', 'success')">Login</button>
+                        <a href="#" onclick="navigateTo('cutter-register')">Register as Cutter</a>
+                    </div>
+
+                    <div class="login-card">
+                        <div class="login-card-icon">🤝</div>
+                        <h3>Trader or Intermediary</h3>
+                        <p>Connect buyers and sellers in the gem supply chain</p>
+                        <button class="btn btn-primary" onclick="showToast('Login functionality - demo only', 'success')">Login</button>
+                        <a href="#" onclick="navigateTo('miner-register')">Register as Trader</a>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#" onclick="navigateTo('landing')" style="color: var(--primary-blue); text-decoration: none;">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 3: MINER REGISTRATION ==================== -->
+    <div id="miner-register" class="page">
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo" onclick="navigateTo('landing')">
+                    <div class="logo-icon">💎</div>
+                    <span>GemSphere</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="registration">
+            <div class="wizard">
+                <div class="wizard-progress">
+                    <div class="wizard-step active">
+                        <div class="wizard-step-number">1</div>
+                        <div class="wizard-step-label">Basic Info</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">2</div>
+                        <div class="wizard-step-label">Verification</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">3</div>
+                        <div class="wizard-step-label">Payment</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">4</div>
+                        <div class="wizard-step-label">Complete</div>
+                    </div>
+                </div>
+
+                <div class="wizard-content">
+                    <h2>Create Miner Account</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" placeholder="+94 71 234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label>Business Name *</label>
+                            <input type="text" placeholder="Doe Mining Co.">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mining Location *</label>
+                            <select>
+                                <option>Select location</option>
+                                <option>Ratnapura, Sri Lanka</option>
+                                <option>Elahera, Sri Lanka</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Years in Business *</label>
+                            <select>
+                                <option>Select years</option>
+                                <option>Less than 1 year</option>
+                                <option>1-3 years</option>
+                                <option>3-5 years</option>
+                                <option>5+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Types of Gems (select all that apply) *</label>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px;">
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="sapphire">
+                                <label for="sapphire">Sapphire</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="ruby">
+                                <label for="ruby">Ruby</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="garnet">
+                                <label for="garnet">Garnet</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="topaz">
+                                <label for="topaz">Topaz</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="tourmaline">
+                                <label for="tourmaline">Tourmaline</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="other-gems">
+                                <label for="other-gems">Other</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" onclick="navigateTo('professional-login')">Cancel</button>
+                        <button class="btn btn-primary" onclick="showToast('Registration step 1 complete - demo only', 'success')">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 4: CUTTER REGISTRATION ==================== -->
+    <div id="cutter-register" class="page">
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo" onclick="navigateTo('landing')">
+                    <div class="logo-icon">💎</div>
+                    <span>GemSphere</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="registration">
+            <div class="wizard">
+                <div class="wizard-progress">
+                    <div class="wizard-step active">
+                        <div class="wizard-step-number">1</div>
+                        <div class="wizard-step-label">Basic Info</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">2</div>
+                        <div class="wizard-step-label">Verification</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">3</div>
+                        <div class="wizard-step-label">Payment</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="wizard-step-number">4</div>
+                        <div class="wizard-step-label">Complete</div>
+                    </div>
+                </div>
+
+                <div class="wizard-content">
+                    <h2>Create Cutter/Polisher Account</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <input type="tel" placeholder="+94 71 234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label>Business Name *</label>
+                            <input type="text" placeholder="Premium Cuts">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Specialization (select all that apply) *</label>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px;">
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="diamond-cutting">
+                                <label for="diamond-cutting">Diamond Cutting</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="colored-stone">
+                                <label for="colored-stone">Colored Stone Cutting</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="custom-shapes">
+                                <label for="custom-shapes">Custom Shapes</label>
+                            </div>
+                            <div class="filter-checkbox">
+                                <input type="checkbox" id="repair">
+                                <label for="repair">Repair Services</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Maximum Carat Size Handled</label>
+                            <input type="number" placeholder="e.g., 10">
+                        </div>
+                        <div class="form-group">
+                            <label>Years of Experience *</label>
+                            <select>
+                                <option>Select years</option>
+                                <option>Less than 1 year</option>
+                                <option>1-5 years</option>
+                                <option>5-10 years</option>
+                                <option>10+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" onclick="navigateTo('professional-login')">Cancel</button>
+                        <button class="btn btn-primary" onclick="showToast('Registration step 1 complete - demo only', 'success')">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 5: MINER DASHBOARD ==================== -->
+    <div id="miner-dashboard" class="page">
+        <div class="professional-header">
+            <div class="container">
+                <div class="flex-between">
+                    <div class="logo" onclick="navigateTo('miner-dashboard')">
+                        <div class="logo-icon">💎</div>
+                        <span>GemSphere</span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-success" onclick="navigateTo('create-listing')">+ List New Gem</button>
+                        <div class="notification-bell">
+                            🔔
+                            <span class="badge">3</span>
+                        </div>
+                        <div style="cursor: pointer;">⚙️</div>
+                    </div>
+                </div>
+                <div class="prof-nav">
+                    <a href="#" class="active" onclick="navigateTo('miner-dashboard')">Dashboard</a>
+                    <a href="#" onclick="navigateTo('professional-marketplace')">Marketplace</a>
+                    <a href="#" onclick="navigateTo('my-listings')">My Listings</a>
+                    <a href="#" onclick="navigateTo('messages')">Messages</a>
+                    <a href="#" onclick="navigateTo('analytics')">Analytics</a>
+                    <a href="#" onclick="navigateTo('profile')">Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="container">
+                <div class="dashboard-layout">
+                    <!-- Left Column: Stats -->
+                    <div>
+                        <div class="stat-box">
+                            <h3>Active Listings</h3>
+                            <div class="stat-value">24</div>
+                            <a href="#" onclick="navigateTo('my-listings')">View All →</a>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3>Total Inventory Value</h3>
+                            <div class="stat-value" style="font-size: 24px;">LKR 2,450,000</div>
+                            <div class="currency-toggle" style="margin-top: 12px;">
+                                <button class="active">LKR</button>
+                                <button>USD</button>
+                            </div>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3>Avg. Time to Sell</h3>
+                            <div class="stat-value">14<span style="font-size: 18px;"> days</span></div>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3>Response Rate</h3>
+                            <div class="stat-value" style="color: var(--secondary-green);">92%</div>
+                            <a href="#" onclick="navigateTo('messages')">Reply to messages →</a>
+                        </div>
+                    </div>
+
+                    <!-- Middle Column: Main Content -->
+                    <div>
+                        <div class="welcome-banner">
+                            <h2>Welcome back, Rajesh!</h2>
+                            <p>Listed any new gems today?</p>
+                            <button class="btn" style="background: white; color: var(--primary-blue); margin-top: 12px;" onclick="navigateTo('create-listing')">List Now</button>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="flex-between" style="margin-bottom: 16px;">
+                                <h3>Revenue - Last 6 Months</h3>
+                                <div class="currency-toggle">
+                                    <button class="active">LKR</button>
+                                    <button>USD</button>
+                                </div>
+                            </div>
+                            <div class="chart-placeholder">
+                                📊 Revenue Chart: Jan - Jun 2024<br>
+                                (Line chart showing revenue trend)
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3 style="margin-bottom: 16px;">Recent Activity</h3>
+                            <table class="activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Gem</th>
+                                        <th>Action</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jan 15, 2024</td>
+                                        <td>Blue Sapphire (2.1ct)</td>
+                                        <td>Sold</td>
+                                        <td style="color: var(--secondary-green); font-weight: 600;">LKR 105,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 14, 2024</td>
+                                        <td>Ruby (1.5ct)</td>
+                                        <td>Listed</td>
+                                        <td>LKR 75,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 12, 2024</td>
+                                        <td>Yellow Sapphire (3.0ct)</td>
+                                        <td>Offer Received</td>
+                                        <td>LKR 120,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 10, 2024</td>
+                                        <td>Star Sapphire (4.2ct)</td>
+                                        <td>Sold</td>
+                                        <td style="color: var(--secondary-green); font-weight: 600;">LKR 210,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jan 8, 2024</td>
+                                        <td>Garnet (2.8ct)</td>
+                                        <td>Listed</td>
+                                        <td>LKR 45,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 16px;">
+                                <a href="#" onclick="navigateTo('analytics')" style="color: var(--primary-blue); text-decoration: none;">View All Activity →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Quick Actions -->
+                    <div>
+                        <div class="quick-actions-box">
+                            <h3>Quick Actions</h3>
+                            <button class="btn btn-success" onclick="navigateTo('create-listing')">List New Gem</button>
+                            <button class="btn btn-primary" onclick="navigateTo('professional-marketplace')">View Marketplace</button>
+                            <button class="btn btn-primary" onclick="navigateTo('messages')">Check Messages</button>
+                        </div>
+
+                        <div class="stat-box">
+                            <h3>Recent Messages</h3>
+                            <ul class="message-list">
+                                <li class="message-item">
+                                    <div class="message-sender">Kumar Gems</div>
+                                    <div class="message-preview">Interested in your sapphire...</div>
+                                </li>
+                                <li class="message-item">
+                                    <div class="message-sender">Premium Stones</div>
+                                    <div class="message-preview">Can you provide more photos?</div>
+                                </li>
+                                <li class="message-item">
+                                    <div class="message-sender">Global Traders</div>
+                                    <div class="message-preview">Offer: LKR 95,000</div>
+                                </li>
+                            </ul>
+                            <a href="#" onclick="navigateTo('messages')" style="color: var(--primary-blue); text-decoration: none; font-size: 14px;">View All →</a>
+                        </div>
+
+                        <div class="stat-box" style="background: #fff3cd; border-color: #ffc107;">
+                            <h3 style="color: #856404;">Alerts</h3>
+                            <div style="font-size: 14px; color: #856404; margin-bottom: 8px;">⏰ Auction ending soon: 2.1ct Sapphire</div>
+                            <div style="font-size: 14px; color: #856404;">💬 New offer received for Ruby</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 6: CONSUMER MARKETPLACE ==================== -->
+    <div id="consumer-marketplace" class="page">
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo" onclick="navigateTo('landing')">
+                    <div class="logo-icon">💎</div>
+                    <span>GemSphere</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search gems by type, carat, or location...">
+                </div>
+                <div class="header-actions">
+                    <div class="currency-toggle">
+                        <button class="active">LKR</button>
+                        <button>USD</button>
+                    </div>
+                    <div style="font-size: 20px; cursor: pointer;">🛒</div>
+                    <div style="font-size: 20px; cursor: pointer;">👤</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="marketplace">
+            <div class="container">
+                <div class="marketplace-layout">
+                    <!-- Filter Sidebar -->
+                    <div>
+                        <div class="filter-panel">
+                            <div class="filter-section">
+                                <h3>Price</h3>
+                                <div style="margin-bottom: 12px;">
+                                    <input type="range" min="0" max="1000000" style="width: 100%;">
+                                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--gray);">
+                                        <span>LKR 0</span>
+                                        <span>LKR 1M</span>
+                                    </div>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="per-carat">
+                                    <label for="per-carat">Per carat</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Gem Type</h3>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="diamond">
+                                    <label for="diamond">Diamond</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="ruby-filter">
+                                    <label for="ruby-filter">Ruby</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="sapphire-filter">
+                                    <label for="sapphire-filter">Sapphire</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="emerald">
+                                    <label for="emerald">Emerald</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="other-filter">
+                                    <label for="other-filter">Other</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Certification</h3>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="verified-only">
+                                    <label for="verified-only">Verified Sellers Only</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Carat Weight</h3>
+                                <div style="display: flex; gap: 12px;">
+                                    <div>
+                                        <label style="font-size: 12px; color: var(--gray);">Min</label>
+                                        <input type="number" placeholder="0" style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 4px;">
+                                    </div>
+                                    <div>
+                                        <label style="font-size: 12px; color: var(--gray);">Max</label>
+                                        <input type="number" placeholder="10" style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 4px;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 8px;">Apply Filters</button>
+                            <a href="#" style="color: var(--gray); text-decoration: none; font-size: 14px; display: block; text-align: center;">Clear All</a>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div>
+                        <div class="marketplace-header">
+                            <div class="results-count">124 gems found</div>
+                            <div class="sort-controls">
+                                <select>
+                                    <option>Sort by: Recommended</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                    <option>Newest</option>
+                                </select>
+                                <div style="display: flex; gap: 8px;">
+                                    <button style="padding: 8px 12px; border: 1px solid var(--border); background: white; cursor: pointer; border-radius: 4px;">⊞</button>
+                                    <button style="padding: 8px 12px; border: 1px solid var(--border); background: white; cursor: pointer; border-radius: 4px;">☰</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-3" style="margin-bottom: 40px;">
+                            <div class="gem-card-consumer" onclick="navigateTo('gem-detail-consumer')">
+                                <div class="gem-card-image">
+                                    <div style="position: absolute; top: 12px; right: 12px;">
+                                        <span class="verified-badge">VERIFIED</span>
+                                    </div>
+                                    <span>Blue Sapphire Image</span>
+                                </div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Blue Sapphire</div>
+                                    <div class="gem-carat">2.5 carats</div>
+                                    <div class="gem-price">LKR 125,000</div>
+                                    <div class="gem-seller">
+                                        <span>Gems Lanka</span>
+                                        <span class="verified-badge" style="font-size: 10px; padding: 2px 6px;">VERIFIED</span>
+                                    </div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-consumer">
+                                <div class="gem-card-image">Ruby Image</div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Pigeon Blood Ruby</div>
+                                    <div class="gem-carat">1.8 carats</div>
+                                    <div class="gem-price">LKR 280,000</div>
+                                    <div class="gem-seller">Colombo Gems</div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-consumer">
+                                <div class="gem-card-image">Emerald Image</div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Colombian Emerald</div>
+                                    <div class="gem-carat">3.2 carats</div>
+                                    <div class="gem-price">LKR 450,000</div>
+                                    <div class="gem-seller">
+                                        <span>Premium Stones</span>
+                                        <span class="verified-badge" style="font-size: 10px; padding: 2px 6px;">VERIFIED</span>
+                                    </div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-consumer">
+                                <div class="gem-card-image">Pink Sapphire</div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Pink Sapphire</div>
+                                    <div class="gem-carat">1.2 carats</div>
+                                    <div class="gem-price">LKR 85,000</div>
+                                    <div class="gem-seller">Ratnapura Gems</div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-consumer">
+                                <div class="gem-card-image">Yellow Sapphire</div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Yellow Sapphire</div>
+                                    <div class="gem-carat">3.0 carats</div>
+                                    <div class="gem-price">LKR 165,000</div>
+                                    <div class="gem-seller">
+                                        <span>Sri Lanka Stones</span>
+                                        <span class="verified-badge" style="font-size: 10px; padding: 2px 6px;">VERIFIED</span>
+                                    </div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-consumer">
+                                <div class="gem-card-image">Diamond Image</div>
+                                <div class="gem-card-content">
+                                    <div class="gem-type">Round Brilliant Diamond</div>
+                                    <div class="gem-carat">1.0 carat</div>
+                                    <div class="gem-price">LKR 520,000</div>
+                                    <div class="gem-seller">Diamond World</div>
+                                    <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; padding: 40px 0;">
+                            <div style="display: inline-flex; gap: 8px; align-items: center;">
+                                <button class="btn btn-secondary">Previous</button>
+                                <button class="btn btn-primary">1</button>
+                                <button class="btn btn-outline">2</button>
+                                <button class="btn btn-outline">3</button>
+                                <span>...</span>
+                                <button class="btn btn-secondary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAGE 7: PROFESSIONAL MARKETPLACE ==================== -->
+    <div id="professional-marketplace" class="page">
+        <div class="professional-header">
+            <div class="container">
+                <div class="flex-between">
+                    <div class="logo" onclick="navigateTo('miner-dashboard')">
+                        <div class="logo-icon">💎</div>
+                        <span>GemSphere</span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-success" onclick="navigateTo('create-listing')">+ List New Gem</button>
+                        <div class="notification-bell">🔔<span class="badge">3</span></div>
+                        <div style="cursor: pointer;">⚙️</div>
+                    </div>
+                </div>
+                <div class="prof-nav">
+                    <a href="#" onclick="navigateTo('miner-dashboard')">Dashboard</a>
+                    <a href="#" class="active" onclick="navigateTo('professional-marketplace')">Marketplace</a>
+                    <a href="#" onclick="navigateTo('my-listings')">My Listings</a>
+                    <a href="#" onclick="navigateTo('messages')">Messages</a>
+                    <a href="#" onclick="navigateTo('analytics')">Analytics</a>
+                    <a href="#" onclick="navigateTo('profile')">Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="marketplace">
+            <div class="container">
+                <div class="marketplace-layout">
+                    <!-- Enhanced Filter Sidebar -->
+                    <div>
+                        <div class="filter-panel">
+                            <div class="filter-section">
+                                <h3>Supply Chain Stage</h3>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="rough">
+                                    <label for="rough">Rough</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="cut">
+                                    <label for="cut">Cut</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="polished">
+                                    <label for="polished">Polished</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Seller Type</h3>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="miner">
+                                    <label for="miner">Miner</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="cutter-seller">
+                                    <label for="cutter-seller">Cutter</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="trader">
+                                    <label for="trader">Trader</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Origin</h3>
+                                <select style="width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 4px;">
+                                    <option>All Countries</option>
+                                    <option>Sri Lanka</option>
+                                    <option>Myanmar</option>
+                                    <option>Colombia</option>
+                                    <option>Madagascar</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3>Treatment</h3>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="none">
+                                    <label for="none">None</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="heated">
+                                    <label for="heated">Heated</label>
+                                </div>
+                                <div class="filter-checkbox">
+                                    <input type="checkbox" id="other-treatment">
+                                    <label for="other-treatment">Other</label>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 8px;">Apply Filters</button>
+                            <button class="btn btn-outline" style="width: 100%; margin-bottom: 8px;">Save Search</button>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div>
+                        <div class="marketplace-header">
+                            <div class="results-count">87 gems found</div>
+                            <div class="sort-controls">
+                                <div class="filter-checkbox" style="margin: 0;">
+                                    <input type="checkbox" id="compare-mode">
+                                    <label for="compare-mode">Compare Mode</label>
+                                </div>
+                                <select>
+                                    <option>Sort by: Recommended</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                    <option>Newest</option>
+                                    <option>Ending Soon</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="gem-card-professional" onclick="navigateTo('gem-detail-professional')">
+                                <div class="gem-card-prof-image">
+                                    Blue Sapphire<br>(Rough)
+                                </div>
+                                <div class="gem-card-prof-details">
+                                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                        <div>
+                                            <h3 style="font-size: 18px; margin-bottom: 4px;">Blue Sapphire (Rough)</h3>
+                                            <div style="font-size: 14px; color: var(--gray);">2.5 carats • Oval</div>
+                                        </div>
+                                        <span class="verified-badge">VERIFIED</span>
+                                    </div>
+                                    <div style="margin-bottom: 12px;">
+                                        <div class="gem-price" style="display: inline-block; margin-right: 12px;">LKR 125,000</div>
+                                        <span style="color: var(--gray); font-size: 14px;">(LKR 50,000/ct)</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;">
+                                        <div class="detail-row" style="border: none; padding: 4px 0;">
+                                            <span class="detail-label">Origin:</span>
+                                            <span class="detail-value">Sri Lanka</span>
+                                        </div>
+                                        <div class="detail-row" style="border: none; padding: 4px 0;">
+                                            <span class="detail-label">Treatment:</span>
+                                            <span class="detail-value">None</span>
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <span style="font-size: 14px; font-weight: 600;">Ratnapura Gems</span>
+                                            <div class="rating">★★★★☆ (4.5/5)</div>
+                                        </div>
+                                        <div class="table-actions">
+                                            <button>View</button>
+                                            <button>Compare</button>
+                                            <button>♡ Save</button>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 8px; color: var(--red); font-size: 13px; font-weight: 600;">
+                                        ⏰ Auction ends in 2d 4h
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gem-card-professional">
+                                <div class="gem-card-prof-image">
+                                    Ruby<br>(Cut & Polished)
+                                </div>
+                                <div class="gem-card-prof-details">
+                                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                        <div>
+                                            <h3 style="font-size: 18px; margin-bottom: 4px;">Pigeon Blood Ruby</h3>
+                                            <div style="font-size: 14px; color: var(--gray);">1.8 carats • Cushion</div>
+                                        </div>
+                                        <span class="verified-badge">VERIFIED</span>
+                                    </div>
+                                    <div style="margin-bottom: 12px;">
+                                        <div class="gem-price" style="display: inline-block; margin-right: 12px;">LKR 280,000</div>
+                                        <span style="color: var(--gray); font-size: 14px;">(LKR 155,556/ct)</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;">
+                                        <div class="detail-row" style="border: none; padding: 4px 0;">
+                                            <span class="detail-label">Origin:</span>
+                                            <span class="detail-value">Myanmar</span>
+                                        </div>
+                                        <div class="detail-row" style="border: none; padding: 4px 0;">
+                                            <span class="detail-label">Treatment:</span>
+                                            <span class="detail-value">Heated</span>
+                                        </div>
+                                    </div>
+                                    
